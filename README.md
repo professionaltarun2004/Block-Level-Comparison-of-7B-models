@@ -1,9 +1,13 @@
 # Shared KV Heads, Sliding Windows, and Vocabulary Size
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.37273-b31b1b.svg)](https://arxiv.org/abs/2611.37273)
+
 Code, raw results, and paper source for
 "Shared KV Heads, Sliding Windows, and Vocabulary Size: Measured Memory and Retrieval
 Trade-offs in LLaMA 7B, Mistral 7B, and Qwen2.5-7B"
-(B Tarun Sandilya, Durvankur Chavan, Kapardhi Kannekanti).
+(Kapardhi Kannekanti, Durvankur Chavan, B Tarun Sandilya).
+
+Paper: https://arxiv.org/abs/2611.37273
 
 ## Main results (one 16 GB T4 GPU, 4-bit weights)
 
@@ -14,13 +18,13 @@ Trade-offs in LLaMA 7B, Mistral 7B, and Qwen2.5-7B"
 | Qwen2.5-7B retrieval | 60/60 from 4K to 32K tokens. |
 | KV cache per token | 512 KiB (LLaMA), 128 KiB (Mistral), 56 KiB (Qwen2.5). LLaMA is out of memory at 32K tokens. |
 | Tokenization, 15 languages | Qwen2.5 removes 38-58% of tokens for five languages and 3-11% for ten. |
-| Decode latency | Grows with cache size; the per-step cache copy alone costs about 18 ms per GiB. |
+| Decode latency | Grows with cache size; the per-step cache copy alone costs about 17-20 ms per GiB. |
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `paper/` | LaTeX source (`main.tex`, `IEEEtran.cls`, figures) and compiled PDF |
+| `paper/` | LaTeX source (`main.tex`, `IEEEtran.cls`, figures) and compiled PDF of arXiv v1 |
 | `experiments/t4_experiments.py` | First GPU run: KV-cache memory, peak memory, prefill throughput |
 | `experiments/followup_experiments.py` | Passkey grid, distance sweep, window-off and 8-bit variants, latency with cache-copy timing |
 | `experiments/tokenization_cost.py` | Token counts on NTREX-128 (CPU only) |
@@ -42,7 +46,21 @@ Versions used: transformers 5.22.2, torch 2.14.1+cu130, bitsandbytes 0.50.2, acc
 Model revisions and weight-file SHA-256 hashes are in the `load` rows of `results/results_followup.jsonl`.
 You need access to `mistralai/Mistral-7B-v0.1`, `Qwen/Qwen2.5-7B`, and `huggyllama/llama-7b` on the Hugging Face Hub.
 
+## Citation
+
+```bibtex
+@misc{kannekanti2026sharedkv,
+  title         = {Shared KV Heads, Sliding Windows, and Vocabulary Size: Measured Memory and Retrieval Trade-offs in LLaMA 7B, Mistral 7B, and Qwen2.5-7B},
+  author        = {Kannekanti, Kapardhi and Chavan, Durvankur and Sandilya, B Tarun},
+  year          = {2026},
+  eprint        = {2611.37273},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2611.37273}
+}
+```
+
 ## Notes
 
-- `Block_Level_Comparison_v3_final.pdf` and `E2_E4_gpu_experiments_T4_v2 (1).ipynb` are the earlier draft and its notebook.
+- `Block_Level_Comparison_v3_final.pdf` and `E2_E4_gpu_experiments_T4_v2 (1).ipynb` are an earlier draft and its notebook. They are superseded by the arXiv version; cite the arXiv paper.
 - The code is released under the MIT License (see `LICENSE`).
